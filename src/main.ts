@@ -1,0 +1,22 @@
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+import { ValidationPipe } from '@nestjs/common';
+
+
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+  app.setGlobalPrefix('v1');
+  
+  const port =
+    process.env.NODE_ENV && process.env.PORT
+      ? Number(process.env.PORT)
+      : 3000;
+      
+
+  await app.listen(port, '0.0.0.0'); 
+  console.log(`NestJS app listening on port ${port}`);
+}
+bootstrap();
+

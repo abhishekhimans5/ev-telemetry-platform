@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: nestjs-app
+    ports:
+      - "5001:5000"
+    depends_on:
+      - postgres
+    environment:
+      NODE_ENV: docker
+    env_file:
+      - .env.docker
+
+    restart: always
+
+  postgres:
+    image: postgres:17
+    container_name: postgres-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: abhishek
+      POSTGRES_PASSWORD: abhishek
+      POSTGRES_DB: ev_charger
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+
+volumes:
+  postgres_data:
